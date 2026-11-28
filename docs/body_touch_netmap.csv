@@ -1,0 +1,23 @@
+source,page,refdes,pin,original_net,revd_net,status,evidence
+M08,1,FPC1,1,BUS_5V,BUS_5V,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,2,VCC_3V3,VCC_3V3,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,3,GND,GND,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,4,RGB,RGB,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,5,I2C_SCL,I2C_SCL,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,6,I2C_SDA,I2C_SDA,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,7,Touch_IRQ,Touch_IRQ,KEEP,Drawing checked; physical continuity pending
+M08,1,FPC1,8,IR_REC,IR_REC,KEEP,Drawing checked; physical continuity pending
+M08,1,U13,30/32,I2C_SCL|I2C_SDA,same,KEEP,ST25R3916 0x50
+M08,1,U14,18/19/20,I2C_SCL|I2C_SDA|Touch_IRQ,same,KEEP,Si12T 0x68
+M08,1,U1,3,RGB,same,KEEP,WS2812C series chain
+M08,1,U2,3,U1.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U3,3,U2.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U4,3,U3.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U5,3,U4.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U6,3,U5.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U7,3,U6.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U8,3,U7.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U9,3,U8.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U10,3,U9.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U11,3,U10.1 DOUT,same,KEEP,WS2812C series chain
+M08,1,U12,3,U11.1 DOUT,same,KEEP,WS2812C series chain

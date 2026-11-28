@@ -1,0 +1,7 @@
+source,page,refdes,pin,original_net,revd_net,status,evidence
+M07,1,TP1,1,GND,GND,KEEP,Original Ring PDF; current and continuity pending
+M07,1,TP2,1,USB_DP,USB_DP,KEEP,Original Ring PDF; current and continuity pending
+M07,1,TP3,1,USB_5V,USB_5V,KEEP,Original Ring PDF; current and continuity pending
+M07,1,TP4,1,USB_DM,USB_DM,KEEP,Original Ring PDF; current and continuity pending
+M07,1,F1,1/2,USB1.VBUS|USB_5V,same,KEEP,2A/6V fuse; rate complete path on bench
+M07,1,R1/R2,1/2,CC1/CC2|GND,same,KEEP,5.1k Rd

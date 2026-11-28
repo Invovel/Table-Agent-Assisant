@@ -1,0 +1,3 @@
+/docs/StackChan_K151_Codex_Handoff_RevD.md -text -whitespace
+/tests/evidence/kicad-reference/*.json -text whitespace=cr-at-eol
+/tests/evidence/kicad-reference/*.xml -text whitespace=cr-at-eol

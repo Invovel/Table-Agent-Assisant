@@ -1,0 +1,28 @@
+source,page,refdes,pin,original_net,revd_net,status,evidence
+M06,1,CON1,1,USB_5V,USB_5V,KEEP,Drawing checked; physical continuity pending
+M06,1,CON1,2,GND,GND,KEEP,Drawing checked; physical continuity pending
+M06,1,CON1,3,USB_DM,USB_DM,KEEP,Drawing checked; physical continuity pending
+M06,1,CON1,4,USB_DP,USB_DP,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,1,USB_5V,USB_5V,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,2,USB_DM,USB_DM,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,3,USB_DP,USB_DP,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,4,GND,GND,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,5,Servo_SIG,Servo_SIG,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,6,VM,VM,KEEP,Drawing checked; physical continuity pending
+M06,1,CON4,7,Q5 switched battery terminal,Q5 switched battery terminal,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,1,IR_REC,IR_REC,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,2,Touch_IRQ,open,VERIFY,M06 shows no-connect; verify physical behavior
+M06,1,FPC1,3,I2C_SDA,I2C_SDA,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,4,I2C_SCL,I2C_SCL,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,5,RGB,RGB,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,6,GND,GND,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,7,BUS_3V3,BUS_3V3,KEEP,Drawing checked; physical continuity pending
+M06,1,FPC1,8,BUS_5V,BUS_5V,KEEP,Drawing checked; physical continuity pending
+M06,1,U1,9,BAT+,BAT+,KEEP,TPS61088 VIN
+M06,1,U1,2,TPS_EN,TBD,BLOCKED,R14 10k to BUS_3V3 and R13 pull-down
+M06,1,U1,14/15/16,Boost output to Q3 source,BAT_BOOST_5V,MODIFY,C2/C7 226/10V and C8 470uF/10V in source
+M06,1,Q3,S,Boost output,SERVO_PRE_SW,MODIFY,Keep original Q3 downstream of mux
+M06,1,Q3,D,VM,VM,KEEP,Nominal 5V servo rail
+M06,1,R18,1/2,BAT+|BAT_IN,same,KEEP,10mΩ current shunt
+M06,1,U3,7,VM_EN,VM_EN,KEEP,PY32 IO1
+M06,1,U3,3,RGB,RGB,KEEP,PY32 IO14

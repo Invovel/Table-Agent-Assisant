@@ -1,0 +1,31 @@
+board,source_file,page,refdes,old_net,new_net,action,reason,verification,status
+Core,M04,1,U1,VBUS|VBAT|AXP_PS,same,KEEP,Original AXP2101 power and charging path,M04 P1; target board bench pending,DRAFT
+Core,M04,1,U1.TS,TS divider,validated cell temperature,BLOCKED,Original fixed divider does not measure cell temperature,M04 P1; require battery NTC and fail-safe strategy,BLOCKED
+Core,M04,2,J1/J6,USB_DP|USB_DM|VUSB,same; protect host selection,MODIFY,Opening both host paths requires mutual exclusion,M04 P2/P6; continuity and two-host prevention,DRAFT
+Core,M04,3,U6/U7,QSPI Flash|external PSRAM,same,KEEP,Retain 16 MB Flash and 8 MB Quad PSRAM,M04 P3; exact PSRAM suffix/rail pending,DRAFT
+Core,M04,4,ES7210/AW88298,I2S|dual MIC|speaker,same,KEEP,Keep audio and original acoustic functions,M04 P4; functional regression,DRAFT
+Core,M04,5,LCD1/CTP1,SPI_MOSI|SPI_MISO|SPI_SCK|LCD_CS|LCD_RST|I2C_SYS_*,TBD,BLOCKED,22Pin target interface pending; factory firmware GPIO35 D/C conflicts with assuming SPI MISO,M04 P5; stackchan.cc line 587; target datasheet,BLOCKED
+Core,M04,5,J2,GC0308 DVP|SCCB|camera rails,OV5640 DVP AF mapping TBD,BLOCKED,Target FPC and AF voltage/control not verified,M04 P5; 24-pin baseline in camera_pinmap.csv,BLOCKED
+Core,M04,5,U11,TF_CS|TF_SW|VDD_3V3_SD|SPI,same; check GPIO35 role,KEEP,Retain microSD and validate LCD bus ownership,M04 P5; concurrent test pending,DRAFT
+Core,M04,5,AW9523B,LCD_RST|TOUCH_RST|CAM_RST|USB_OTG_EN,same baseline,KEEP,Keep control functions; target interlock pending,M04 P5 and factory board HAL,DRAFT
+Core,M04,5,TOF1,none,I2C_SYS_SCL|I2C_SYS_SDA|LPn|INT|I2C_RST,ADD,VL53L5CX direct SMT; control GPIOs and pads pending,ST DS13754 / optical stack verification,DRAFT
+Core,M04,6,U14/U17/U18/U19,VBUS|VUSB|BUS_OUT|BUS_5V,retain rails and prevent source mode toward Hub,MODIFY,USB source role and backfeed must be prevented while docked,M04 P6; disconnect and reverse-current test,DRAFT
+Core,M04,7,BMI270/BMM150,original I2C sensor nets,same,KEEP,Preserve factory six-axis and magnetic sensing,M04 P7; assembled calibration pending,DRAFT
+Body Adapter,M05,1,CON3,BAT+|protected return,same,KEEP,Single cell and original connector,Drawing and continuity/label pending,DRAFT
+Body Adapter,M05,1,U1/Q1/Q2,BAT+|battery protection return,same,KEEP,Preserve low-side battery protection,M05; threshold/NTC and pack protection pending,DRAFT
+Body Adapter,M05,1,CON4/S1/S2,USB_5V|USB_DM|USB_DP|GND|Servo_SIG|VM|BAT+,same,KEEP,Preserve connectors and servo feedback,M05/M06; measured current and pin orientation pending,DRAFT
+Body Power,M06,1,U1/C7/C8,BAT+ to Q3 pre-switch boost output,BAT_BOOST_5V,MODIFY,Keep boost and local capacitors; route existing output to mux,M06; measure boost and switchover,DRAFT
+Body Power,M06,1,Q3/Q4,boost input|VM|VM_EN,SERVO_PRE_SW|VM|VM_EN,MODIFY,Keep original post-MUX servo gating,M06; scope VM startup and regeneration,DRAFT
+Body Power,M06,1,CON1/CON4,USB_5V,USB_5V + protected EXT_SERVO_5V tap,MODIFY,Tap external input after measured limits,USB_5V separate from BUS_5V; bench pending,DRAFT
+Body Power,M06,1,U_NEW_BODY_MUX,none,EXT_SERVO_5V|BAT_BOOST_5V|SERVO_PRE_SW,ADD,TPS2117 candidate; needs verified control and current limiter,TI TPS2117 datasheet and measured state table,DRAFT
+Body Power,M06,1,U2/R18/Q5,BAT+|BAT_IN|INA226,same,KEEP,Preserve 10mΩ and monitor battery bidirectionally,M06; direction and calibration pending,DRAFT
+Body Power,M06,1,U3,I2C_SCL|I2C_SDA|VM_EN|RGB,same; extra control pins TBD,BLOCKED,Require proven host protocol and GPIO control,M06/M14/M17; independent VM default-off validation,BLOCKED
+Body Power,M06,1,U4/U5,Servo_TX|Servo_RX|Servo_SIG|TX_EN,same,KEEP,Preserve LVC1G125/126 half-duplex interface,M06; logic-analyzer turnaround timing pending,DRAFT
+Body Power,M06,1,J1/J2/FPC1,Grove|IR_SEND|Touch and RGB,same,KEEP,Retain GPIO and FPC orientation,M06/M08; continuity and all original features,DRAFT
+Body Ring,M07,1,USB1/F1/R1/R2,USB_5V|USB_DP|USB_DM|CC1|CC2,same,KEEP,Retain original connector 2A fuse and Rd,M07; assemblies/thermal/VBUS pending,DRAFT
+Body Ring,M07,1,TP1/TP2/TP3/TP4,GND|USB_DP|USB_5V|USB_DM,same,KEEP,Keep pad geometry and rotating interface,M07; contact resistance and USB tests,DRAFT
+Body Touch,M08,1,U1–U12,RGB|BUS_5V,same,KEEP,Twelve WS2812C with original cascade,M08; thermal/current test pending,DRAFT
+Body Touch,M08,1,FPC1/D1/Si12T/ST25R3916,IR_REC|Touch_IRQ|I2C|RGB|GND|VCC_3V3|BUS_5V,same,KEEP,IR NFC and triple touch retained with original geometry,M08; verify reversed FPC orientation and NFC antenna,DRAFT
+Hub,Rev D §5,0,HUB-U1/ISO-U1/ISO-U2,none,USB3 A1|A2|A4|A3 isolated|Core USB,BLOCKED,Need GL3510 config and measured CH318T cascade,H01/H07/H11; five-device enumeration,BLOCKED
+Hub,Rev D §5,0,U_NEW_HUB_MUX,none,PC_5V|EXT_5V|HUB_5V,ADD,External priority with independent protection,H12 + USB role/PD/brownout tests,DRAFT
+Hub,Rev D §5,0,ROBOT-SW,none,HUB_5V|robot USB VBUS,ADD,Protect peripheral loads ahead of robot branch,Current budget hardware and isolation validation,DRAFT

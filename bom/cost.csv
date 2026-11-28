@@ -1,0 +1,13 @@
+board,refdes,manufacturer,mpn,lcsc,qty_per_unit,min_order_qty,unit_price,batch_cost,owned,assembly_cost,shipping_share,source_url,quote_date,status,notes
+Core,LCD1,,,,1,,20,,unknown,,,,,USER_PROVIDED,480x240 22Pin; exact orderable part blocked
+Core,J2,,, ,1,,,,unknown,,,,,NOT_QUOTED,Getshide OV5640 DVP AF module; part number and price unverified
+Core,TOF1,STMicroelectronics,VL53L5CXV0GC/1,C3178303,1,,50,,no,,,https://jlcpcb.com/partdetail/STMicroelectronics-VL53L5CXV0GC1/C3178303,,HISTORICAL_ESTIMATE,Target at most CNY 70; standard assembly and optical restrictions unconfirmed
+Core,U11-CARD,,,,1,,0,,yes,,,,,USER_PROVIDED,Existing microSD
+Body,S1/S2,,SCS0009 candidate,,2,,,50.44,unknown,,,https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/SCS0009.pdf,,USER_PROVIDED,CNY 50.44 per pair; actual labels and motion capability pending
+Body,CON3-BAT,,1S 500–550mAh,,1,,,,yes,,,,,BLOCKED,Existing battery reuse conditional on verified protection NTC and discharge capability
+Body,U_NEW_BODY_MUX,Texas Instruments,TPS2117DRLR,,1,,,,no,,,https://www.ti.com/product/TPS2117,,NOT_QUOTED,Cost pending from exact purchase source
+Hub,U_NEW_HUB_MUX,Texas Instruments,TPS2117DRLR,,1,,,,no,,,https://www.ti.com/product/TPS2117,,NOT_QUOTED,Independent input and branch protection priced separately
+Hub,HUB-U1,Genesys Logic,GL3510-52 candidate,,1,,,,no,,,,,BLOCKED,Orderable suffix and configuration required
+Hub,ISO-U1/ISO-U2,WCH,CH318T,C42387966,2,,,,unknown,,,https://www.wch.cn/downloads/CH318DS1_PDF.html,,BLOCKED,Verify quantity on hand and coupling/isolation supply parts
+Hub,ASSY,,,,1,,,,no,,,,,TARGET,CNY 50–60 for first sample including enclosure; no complete quote
+System,ASSY,,,,1,,,,no,,,,,TARGET,CNY 500 maximum target; full original functions retained in costing

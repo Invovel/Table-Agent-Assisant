@@ -1,0 +1,41 @@
+source,page,refdes,pin,original_net,original_source,revd_net,status,evidence
+M04,5,LCD1,1,GND,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,2,SPI_MOSI,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,3,NC,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,4,SPI_SCK,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,5,LCD_CS,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,6,LCD_RST,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,7,SPI_MISO,GPIO35; firmware uses as LCD D/C,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,8,VDD_3V3,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,9,VCC_BL,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,LCD1,10,GND,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,1,VDD_3V3,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,2,GND,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,3,I2C_SYS_SDA,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,4,I2C_SYS_SCL,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,5,TOUCH_INT,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,6,TOUCH_RST,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,7,NC,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+M04,5,CTP1,8,NC,M04 P5,,BLOCKED,Target LCD/CTP pin map unavailable
+E16,,TARGET_22PIN,1,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,2,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,3,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,4,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,5,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,6,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,7,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,8,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,9,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,10,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,11,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,12,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,13,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,14,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,15,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,16,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,17,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,18,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,19,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,20,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,21,,,,BLOCKED,Obtain exact screen datasheet
+E16,,TARGET_22PIN,22,,,,BLOCKED,Obtain exact screen datasheet

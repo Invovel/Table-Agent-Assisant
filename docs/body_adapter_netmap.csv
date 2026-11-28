@@ -1,0 +1,11 @@
+source,page,refdes,pin,original_net,revd_net,status,evidence
+M05,1,CON4,1,USB_5V,USB_5V,KEEP,Drawing checked; physical continuity pending
+M05,1,CON4,2,USB_DM,USB_DM,KEEP,Drawing checked; physical continuity pending
+M05,1,CON4,3,USB_DP,USB_DP,KEEP,Drawing checked; physical continuity pending
+M05,1,CON4,4,GND,GND,KEEP,Drawing checked; physical continuity pending
+M05,1,CON4,5,Servo_SIG,Servo_SIG,KEEP,Drawing checked; physical continuity pending
+M05,1,CON4,6,VM,VM,KEEP,Drawing checked; physical continuity pending
+M05,1,CON4,7,BAT+,BAT+,KEEP,Drawing checked; physical continuity pending
+M05,1,CON3,,BAT+ and protected return,same,KEEP,Check cell polarity and connector
+M05,1,S1/S2,,Servo_SIG|VM|GND,same,KEEP,Three pins; verify physical polarity
+M05,1,U1/Q1/Q2,,battery low-side protection,same,KEEP,Do not bypass protected return
