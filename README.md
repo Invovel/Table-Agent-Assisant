@@ -1,11 +1,28 @@
-# Table Agent Assistant · StackChan K151 Rev D
+# Table-Agent-Assisant
 
-**DRAFT**。以 Rev D 为唯一实施规范，以 M5Stack K151 成品为硬件、结构和固件母版。优先复用原厂总成，改动集中在 Rev D 指定的部位。
+This repository tracks two related hardware efforts: the USB 3.0 Hub charging/update dock and the StackChan K151 Rev D integration study. The Hub is the current edited design; K151 body electronics, material choices, and manufacturing decisions remain documented proposals or open verification work unless explicitly marked otherwise.
 
-- [Rev D 原件](docs/StackChan_K151_Codex_Handoff_RevD.md) · [冻结要求](docs/requirements.md)
-- [原件索引与工程树](docs/source_inventory.md) · [原件版本、哈希与许可](docs/source_manifest.csv)
-- [修改意见与取舍](docs/decision_log.md) · [逐板、位号及网络台账](docs/pcb_change_register.csv)
-- [卡点](docs/blockers.md) · [成本台账](bom/cost.csv) · [工作与验证进度](docs/progress.md)
-- [电源预算](docs/power_budget.md) · [原厂结构包络](mechanical/fit_report.md) · [KiCad 基线证据](tests/evidence/kicad-reference/README.md)
+## USB 3.0 Hub dock
 
-三个上游源码目录留在原位置。`references/` 放补齐的原件，`work/` 放本机工作副本和输出。选板与改版方式见[原厂板实施矩阵](docs/factory_baseline.md)，制造与验证状态见进度及对应证据。
+The Hub is the lower charging/update dock in the tabletop robot assembly. Its editable EasyEDA Pro source is [`work/usb3-hub-42mm/run_20261203_single_sheet/USB3_HUB_Board1_single_sheet.epro2`](work/usb3-hub-42mm/run_20261203_single_sheet/USB3_HUB_Board1_single_sheet.epro2). The same run contains the single-sheet schematic preview and staging/export evidence. Consult the source project in EasyEDA Pro for the authoritative editable design.
+
+The 2026-12-03 snapshot was reopened in EasyEDA Pro and read back as one schematic page. Its ERC returned one warning (`ATTRMATCHCODE`, U1 sub-part attribute); this is not an ERC-clean or production-released design. The snapshot concerns the Hub only. It does not mean that the robot body boards, material selections, mechanical integration, charging safety, or manufacturing package have been updated or validated.
+
+Earlier B+ execution notes and evidence under [`USB3_HUB_Bplus_PCB_First_Execution_Standard.md`](USB3_HUB_Bplus_PCB_First_Execution_Standard.md) and [`bplus_handoff_evidence/`](bplus_handoff_evidence/) are historical context. They are not proof that every proposed B+ change is present in the current EDA source. Compare the live source before relying on any historic connection, placement, or DRC statement.
+
+## StackChan K151 Rev D
+
+The Rev D documents describe the broader robot and its intended reuse of factory Core/Body functions, power architecture, interfaces, candidate components, budget, and unresolved verification. Start with [`docs/StackChan_K151_Codex_Handoff_RevD.md`](docs/StackChan_K151_Codex_Handoff_RevD.md), then see [`docs/requirements.md`](docs/requirements.md), [`docs/decision_log.md`](docs/decision_log.md), [`docs/blockers.md`](docs/blockers.md), [`docs/source_inventory.md`](docs/source_inventory.md), and [`docs/progress.md`](docs/progress.md).
+
+These records deliberately distinguish locked requirements, draft proposals, source conflicts, and blocked work. In particular, candidate display/camera/servo/battery details, body-board changes, USB isolation topology, power limits, materials, costs, and mechanical fit are not to be read as completed or production-approved selections. Preserve original references and verify against the physical revision and current authoritative sources before implementation.
+
+## Repository map
+
+- `work/usb3-hub-42mm/` — Hub EDA snapshots, exports, and iteration evidence.
+- `docs/` — K151 requirements, source inventory, decisions, blockers, and progress.
+- `firmware/`, `mechanical/`, `bom/`, `tests/` — supporting drafts and project records.
+- `Reference/`, `references/`, `deliverables/` — source/reference material; check their own notices and provenance before redistribution.
+
+## Status
+
+Design documentation and working EDA snapshots only. This repository does not claim complete DRC/ERC clearance, validated electrical safety, verified thermal performance, final material procurement, full-body integration, or manufacturing release. See the dated progress records and per-project evidence for the exact scope of each check.
