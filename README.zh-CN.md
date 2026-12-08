@@ -1,28 +1,35 @@
 # Table-Agent-Assisant
 
-本仓库记录两个相关硬件方向：USB 3.0 Hub 充电/更新底座，以及 StackChan K151 Rev D 整机集成研究。当前实际修改集中在 Hub；K151 机身电路、材料选择与制造决策仍属于文档方案或待验证事项，除非对应记录明确标为已完成。
+[English](README.md) · [Hub 工程](hardware/hub/) · [3D 模型](mechanical/k151-m5stack/) · [作者与参考资料](docs/credits.md)
 
-## USB 3.0 Hub 底座
+这是一个以 M5Stack StackChan K151 为基础的桌面机器人项目。下方底座计划提供充电、PC 有线通信、固件更新和 USB 外设扩展。仓库收录 Hub 设计阶段成果，以及与 K151 整机集成的 Rev D 方案。
 
-Hub 是桌面机器人下方的充电/更新底座。嘉立创 EDA Pro 可编辑工程位于 [`work/usb3-hub-42mm/run_20261203_single_sheet/USB3_HUB_Board1_single_sheet.epro2`](work/usb3-hub-42mm/run_20261203_single_sheet/USB3_HUB_Board1_single_sheet.epro2)。同一轮目录还包含单页原理图预览、暂存导出与回读证据。权威可编辑设计应以嘉立创 EDA Pro 打开的工程为准。
+## Hub PCB 布局
 
-2026-12-03 快照曾在嘉立创 EDA Pro 中重新打开并回读为单页原理图。ERC 返回一条警告（U1 子部件属性 `ATTRMATCHCODE`）；因此该设计并非 ERC 全通过，也不代表可投产。此快照仅涉及 Hub，不表示机器人机身电路、材料选型、机械集成、充电安全或制造文件已更新或验证。
+![B+ 76 × 46 mm 阶段 PCB 保存后的顶视布局](hardware/hub/pcb-layout-76x46.png)
 
-较早的 B+ 执行说明和证据见 [`USB3_HUB_Bplus_PCB_First_Execution_Standard.md`](USB3_HUB_Bplus_PCB_First_Execution_Standard.md) 与 [`bplus_handoff_evidence/`](bplus_handoff_evidence/)，仅作为历史背景。它们不能证明其中每项 B+ 建议都已进入当前 EDA 源文件。引用任何历史连接、布局或 DRC 结论前，应与当前工程逐项对照。
+图中是 B+ 的 76 × 46 mm 阶段布局。上边扩展后放置 USB7，USB6 位于右侧；U10 位于两上行口和 U2 之间，U11 位于该区域左上方。四个安装孔的孔心间距为 70 × 36 mm。四层布线计划为 L1 走接口扇出和高速差分，L2 作地参考，L3 分配电源与局部地，L4 放原有背面器件和低速信号。阻抗、回流路径和外壳净空仍待核对。
 
-## StackChan K151 Rev D
+- **PCB 布线检查点** · 在嘉立创 EDA 专业版打开 Board1 → PCB1。USB7 CC 保存后的回读记录显示，全板有 837 项 DRC，所查局部范围为 0 项。 [PCB 可编辑工程](hardware/hub/board1-usb7-cc.epro2) · [回读记录](hardware/hub/board1-usb7-cc-readback.json)
+- **单页原理图** · 12 月 3 日另存的单页快照，用于查阅电路。ERC 记录有一条 U1 属性警告。 [原理图预览](hardware/hub/board1-schematic.png) · [原理图可编辑工程](hardware/hub/board1-single-sheet.epro2) · [ERC 记录](hardware/hub/board1-schematic-erc.json)
 
-Rev D 文档描述了整机方向，以及对原厂 Core/Body 功能的复用意图、电源架构、接口、候选器件、预算和待验证事项。请先阅读 [`docs/StackChan_K151_Codex_Handoff_RevD.md`](docs/StackChan_K151_Codex_Handoff_RevD.md)，再参考 [`docs/requirements.md`](docs/requirements.md)、[`docs/decision_log.md`](docs/decision_log.md)、[`docs/blockers.md`](docs/blockers.md)、[`docs/source_inventory.md`](docs/source_inventory.md) 和 [`docs/progress.md`](docs/progress.md)。
+[Board1 工程缩略图与 Hub 文件索引](hardware/hub/README.md)
 
-这些记录会区分锁定要求、草案、来源冲突和阻塞项。显示屏、相机、舵机、电池等候选信息，机身电路板修改、USB 隔离拓扑、电源限制、材料、成本和机械适配，都不能默认视为已完成或已获生产批准的选型。实施前应保留原始参考，并依据实物版本和当前权威资料核实。
+## 3D 模型与装配
 
-## 仓库目录
+- **Hub** · 较早的 42 mm 板卡装配 STEP 草模，可在 CAD 中检查连接器位置、器件高度和初步包络。最终外壳、固定和装配检查记录在配合报告。 [下载 STEP](hardware/hub/hub-42mm-draft.step) · [装配配合报告](mechanical/fit_report.md)
+- **K151** · M5Stack 原厂十个 STL，覆盖底座、主体外壳、轴承支架、导光件与舵机总成。 [浏览与预览模型](mechanical/k151-m5stack/) · [零件索引及许可](mechanical/k151-m5stack/README.md)
 
-- `work/usb3-hub-42mm/`：Hub EDA 快照、导出文件和迭代证据。
-- `docs/`：K151 要求、来源清单、决策、阻塞项和进度记录。
-- `firmware/`、`mechanical/`、`bom/`、`tests/`：配套草案与项目记录。
-- `Reference/`、`references/`、`deliverables/`：来源与参考资料；再分发前应检查各自的声明和来源。
+## 功能拆分与复用
 
-## 当前状态
+| 模块 | 功能与当前进度 | 可复用内容与后续改进 |
+| --- | --- | --- |
+| Hub 上行与端口扩展 | B+ 工程包含 VL812 Hub 及 USB6／USB7 前端。Rev D 目标为四个外部 USB-A 口及一条到 Core 的内部 USB 链路。 | 复用前先复核接口扇出、ESD、CC。后续完成高速布线、隔离拓扑和枚举验证。 |
+| 底座供电、充电与更新 | 计划支持 PC 供电、可选不超过 20 W 的辅助供电，以及到 Core 的 USB CDC。充电控制和固件更新流程待集成。 | 复用电源预算与策略原型。接电池前验证反灌、限流和充电温度。 [电源预算](docs/power_budget.md) · [策略原型](firmware/rev-d/power_policy.hpp) |
+| K151 Core | 原厂 Core 负责控制、显示、音频与传感。显示、相机和 ToF 调整仍为方案。 | 复用原厂 HAL 和已记录的接口。先确认屏幕针脚、相机 FPC 和光学净空，再定选型。 [原厂板实施矩阵](docs/factory_baseline.md) |
+| Body 机身 | 保留 Adapter、Ring、Touch 功能和原厂结构。Power 板与舵机供电调整仍为方案。 | 以原厂板为连接器、NFC、灯效和触摸的基准，核对电池保护和舵机电流。 [电路板变更台账](docs/pcb_change_register.csv) |
+| 结构与材料 | Hub 计划在静止底座侧做成可拆总成。材料和公差待定。 | 用原厂模型核对安装基准、走线弯曲空间和舵机扫掠。材料选择和样件结果留在配合报告与 BOM。 [装配配合报告](mechanical/fit_report.md) · [成本表](bom/cost.csv) |
 
-本仓库包含设计文档和工作中的 EDA 快照，不声明已完成 DRC/ERC 全项清零、电气安全验证、热性能验证、最终材料采购、机身整合或制造放行。每项检查的具体范围以带日期的进度记录和对应证据为准。
+## 后续工作与参考
+
+[Rev D 需求](docs/requirements.md) · [设计决策](docs/decision_log.md) · [待验证事项](docs/blockers.md) · [来源清单](docs/source_manifest.csv) · [作者与参考资料](docs/credits.md)

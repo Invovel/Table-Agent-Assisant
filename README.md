@@ -1,28 +1,35 @@
 # Table-Agent-Assisant
 
-This repository tracks two related hardware efforts: the USB 3.0 Hub charging/update dock and the StackChan K151 Rev D integration study. The Hub is the current edited design; K151 body electronics, material choices, and manufacturing decisions remain documented proposals or open verification work unless explicitly marked otherwise.
+[简体中文](README.zh-CN.md) · [Hub files](hardware/hub/) · [3D models](mechanical/k151-m5stack/) · [Credits and references](docs/credits.md)
 
-## USB 3.0 Hub dock
+A tabletop robot project based on the M5Stack StackChan K151. The lower dock is designed to connect the robot to a PC for wired communication and firmware updates, supply charging power, and provide USB peripheral ports. The repository contains Hub design checkpoints and the documented plan for integrating them with the K151.
 
-The Hub is the lower charging/update dock in the tabletop robot assembly. Its editable EasyEDA Pro source is [`work/usb3-hub-42mm/run_20261203_single_sheet/USB3_HUB_Board1_single_sheet.epro2`](work/usb3-hub-42mm/run_20261203_single_sheet/USB3_HUB_Board1_single_sheet.epro2). The same run contains the single-sheet schematic preview and staging/export evidence. Consult the source project in EasyEDA Pro for the authoritative editable design.
+## Hub PCB layout
 
-The 2026-12-03 snapshot was reopened in EasyEDA Pro and read back as one schematic page. Its ERC returned one warning (`ATTRMATCHCODE`, U1 sub-part attribute); this is not an ERC-clean or production-released design. The snapshot concerns the Hub only. It does not mean that the robot body boards, material selections, mechanical integration, charging safety, or manufacturing package have been updated or validated.
+![Saved top view of the 76 × 46 mm B+ PCB layout checkpoint](hardware/hub/pcb-layout-76x46.png)
 
-Earlier B+ execution notes and evidence under [`USB3_HUB_Bplus_PCB_First_Execution_Standard.md`](USB3_HUB_Bplus_PCB_First_Execution_Standard.md) and [`bplus_handoff_evidence/`](bplus_handoff_evidence/) are historical context. They are not proof that every proposed B+ change is present in the current EDA source. Compare the live source before relying on any historic connection, placement, or DRC statement.
+The pictured B+ checkpoint extends the upper edge for USB7. USB6 sits on the right edge, U10 sits between the two upstream connectors and U2, and U11 sits toward the upper left of that group. The four mounting holes form a 70 × 36 mm rectangle. The four-layer routing plan uses L1 for connector escape and high-speed pairs, L2 for ground reference, L3 for power and local ground, and L4 for existing underside parts and lower-speed signals. Final impedance, return paths and enclosure clearances are still open.
 
-## StackChan K151 Rev D
+- **PCB checkpoint** · Open Board1 → PCB1 in EasyEDA Pro. The saved USB7 CC readback reported 837 DRC items across the board and zero in the checked local scope. [Editable PCB project](hardware/hub/board1-usb7-cc.epro2) · [Readback](hardware/hub/board1-usb7-cc-readback.json)
+- **Single-sheet schematic** · A separate December 3 snapshot for reading the circuit. ERC recorded one U1 attribute warning. [Schematic preview](hardware/hub/board1-schematic.png) · [Editable schematic project](hardware/hub/board1-single-sheet.epro2) · [ERC](hardware/hub/board1-schematic-erc.json)
 
-The Rev D documents describe the broader robot and its intended reuse of factory Core/Body functions, power architecture, interfaces, candidate components, budget, and unresolved verification. Start with [`docs/StackChan_K151_Codex_Handoff_RevD.md`](docs/StackChan_K151_Codex_Handoff_RevD.md), then see [`docs/requirements.md`](docs/requirements.md), [`docs/decision_log.md`](docs/decision_log.md), [`docs/blockers.md`](docs/blockers.md), [`docs/source_inventory.md`](docs/source_inventory.md), and [`docs/progress.md`](docs/progress.md).
+[Board1 archive thumbnail and Hub file index](hardware/hub/README.md)
 
-These records deliberately distinguish locked requirements, draft proposals, source conflicts, and blocked work. In particular, candidate display/camera/servo/battery details, body-board changes, USB isolation topology, power limits, materials, costs, and mechanical fit are not to be read as completed or production-approved selections. Preserve original references and verify against the physical revision and current authoritative sources before implementation.
+## 3D models and fit
 
-## Repository map
+- **Hub** · Earlier 42 mm board assembly STEP for checking connector position, component height and initial packaging. Open in a CAD viewer. Final enclosure, mounting and fit checks have a place in the fit report. [Download STEP](hardware/hub/hub-42mm-draft.step) · [Fit report](mechanical/fit_report.md)
+- **K151** · Ten unmodified M5Stack STL files for the base, main shell, bearing support, light guides and servo assembly. [Browse and preview models](mechanical/k151-m5stack/) · [Part index and license](mechanical/k151-m5stack/README.md)
 
-- `work/usb3-hub-42mm/` — Hub EDA snapshots, exports, and iteration evidence.
-- `docs/` — K151 requirements, source inventory, decisions, blockers, and progress.
-- `firmware/`, `mechanical/`, `bom/`, `tests/` — supporting drafts and project records.
-- `Reference/`, `references/`, `deliverables/` — source/reference material; check their own notices and provenance before redistribution.
+## Functions and reuse
 
-## Status
+| Module | Function and implementation status | Reuse and next work |
+| --- | --- | --- |
+| Hub upstream and USB fan-out | B+ hardware checkpoints cover the VL812 Hub and the USB6/USB7 front end. The Rev D target has four external USB-A ports and an internal Core USB path. | Recheck connector escape, ESD and CC before reuse. Complete high-speed routing, isolation topology and enumeration checks. |
+| Dock power and update | Planned PC power, optional auxiliary power up to 20 W, and wired USB CDC to Core. Charging control and firmware update flow remain integration work. | Reuse the power budget and policy prototype. Check backfeed, current limits and charging temperature before connecting the battery. [Power budget](docs/power_budget.md) · [Policy prototype](firmware/rev-d/power_policy.hpp) |
+| K151 Core | The factory Core provides control, display, audio and sensing. Display, camera and ToF changes are proposed. | Reuse the factory HAL and documented interfaces. Confirm panel pinout, camera FPC and optical clearance before selecting parts. [Factory board matrix](docs/factory_baseline.md) |
+| Body | Retain the Adapter, Ring and Touch functions and the body structure. The Power board and servo power changes are proposed. | Use the factory boards as the reference for connectors, NFC, lighting and touch. Check battery and servo limits. [Board change register](docs/pcb_change_register.csv) |
+| Structure and materials | The dock is planned as a removable assembly at the stationary base. Material choices and tolerances remain open. | Use the M5Stack models to check mount points, cable bend space and servo motion. Record choices and samples in the fit report and BOM. [Fit report](mechanical/fit_report.md) · [Cost sheet](bom/cost.csv) |
 
-Design documentation and working EDA snapshots only. This repository does not claim complete DRC/ERC clearance, validated electrical safety, verified thermal performance, final material procurement, full-body integration, or manufacturing release. See the dated progress records and per-project evidence for the exact scope of each check.
+## Further work and references
+
+[Rev D requirements](docs/requirements.md) · [Decisions](docs/decision_log.md) · [Open verification](docs/blockers.md) · [Source manifest](docs/source_manifest.csv) · [Credits and references](docs/credits.md)
